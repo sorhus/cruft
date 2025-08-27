@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  expense-analyzer:
+    build: .
+    volumes:
+      # Mount current directory to get the data file
+      - .:/app
+      # Mount output directory to see generated plots
+      - ./output:/app/output
+    environment:
+      - MPLBACKEND=Agg
+    # Remove the container after it finishes
+    restart: "no"
